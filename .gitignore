@@ -1,0 +1,16 @@
+# venv & caches
+rl-fetch-venv/
+__pycache__/
+*.pyc
+
+# training outputs: large buffers, checkpoints, logs (models go to HF Hub, not GitHub)
+runs/
+*.zip
+*.npz
+
+# keep videos out of git history; we'll host them deliberately
+videos/
+
+# misc
+.DS_Store
+*.log

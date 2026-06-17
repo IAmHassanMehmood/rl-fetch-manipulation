@@ -34,6 +34,24 @@ PickAndPlace requires discovering a multi-stage behavior — approach, grasp, li
 place — entirely from sparse reward. Success emerges suddenly once the value
 function learns that closing the gripper matters.
 
+## Ablation: why HER matters
+
+To verify HER is the key ingredient, I retrained the identical SAC agent on
+FetchPickAndPlace with **HER disabled** — same network, same 1.5M timesteps,
+only the hindsight relabeling removed.
+
+| Variant | Best eval success | Final eval success |
+|---------|-------------------|--------------------|
+| SAC + HER | **100%** | **100%** |
+| SAC (no HER) | 13% | 7% |
+
+![HER ablation](assets/her_ablation.png)
+
+Without hindsight relabeling the agent almost never sees a successful episode
+under sparse reward, so it fails to learn the grasp-and-place behavior. HER
+turns every rollout into usable experience — the difference between solving the
+task and not.
+
 ## Reproduce
 
 ```bash
